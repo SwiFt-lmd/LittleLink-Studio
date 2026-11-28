@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#281b2c">
+  <meta name="description" content="LittleLink Studio creates affordable personalised digital cards, event invitations, announcements and RSVP pages for life's special moments. From K15.">
+  <title>LittleLink Studio — A little link. A lot of feeling.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #281b2c;
+      --plum: #4d314b;
+      --berry: #a64d70;
+      --rose: #e9a7b8;
+      --peach: #f5c8ae;
+      --cream: #fff8f1;
+      --paper: #fffdf9;
+      --muted: #796c76;
+      --line: #eadde0;
+      --green: #526b5b;
+      --shadow: 0 22px 60px rgba(58, 34, 53, .12);
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    .container { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    .announcement { text-align: center; background: var(--ink); color: #fff3ed; padding: 9px 16px; font-size: 12px; letter-spacing: .06em; }
+    .announcement strong { color: var(--peach); font-weight: 700; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,248,241,.92); border-bottom: 1px solid rgba(234,221,224,.8); backdrop-filter: blur(16px); }
+    .nav { min-height: 78px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:700; letter-spacing:-.04em; font-size:20px; }
+    .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:12px 12px 12px 4px; background:var(--berry); color:white; font-family:var(--serif); font-size:23px; transform:rotate(-5deg); box-shadow:0 5px 13px rgba(166,77,112,.2); }
+    .brand small { display:block; margin-top:-5px; color:var(--muted); font-size:9px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
+    .nav-links { display:flex; align-items:center; gap:29px; font-size:13px; font-weight:600; color:#665562; }
+    .nav-links a:hover { color:var(--berry); }
+    .nav-actions { display:flex; align-items:center; gap:12px; }
+    .menu-toggle { display:none; border:1px solid var(--line); border-radius:12px; background:white; padding:9px 12px; color:var(--ink); }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:9px; border:0; border-radius:999px; padding:14px 21px; font-weight:700; font-size:13px; transition:transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { color:white; background:var(--berry); box-shadow:0 9px 22px rgba(166,77,112,.2); }
+    .btn-primary:hover { background:#91405f; box-shadow:0 13px 27px rgba(166,77,112,.25); }
+    .btn-dark { color:white; background:var(--ink); }
+    .btn-light { color:var(--plum); background:white; border:1px solid var(--line); }
+    .btn-small { padding:11px 16px; font-size:12px; }
+    .hero { position:relative; padding:88px 0 82px; overflow:hidden; }
+    .hero:before { content:""; position:absolute; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle, rgba(233,167,184,.30), rgba(233,167,184,0) 68%); top:-170px; right:-160px; pointer-events:none; }
+    .hero:after { content:""; position:absolute; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle, rgba(245,200,174,.34), rgba(245,200,174,0) 70%); bottom:-210px; left:-130px; pointer-events:none; }
+    .hero-grid { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:60px; position:relative; z-index:1; }
+    .eyebrow { display:inline-flex; gap:9px; align-items:center; color:var(--berry); font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin-bottom:20px; }
+    .eyebrow:before { content:""; width:22px; height:1px; background:var(--berry); }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-family:var(--serif); font-size:clamp(48px,6.4vw,82px); line-height:.99; font-weight:400; letter-spacing:-.035em; max-width:680px; margin-bottom:24px; }
+    h1 em { color:var(--berry); font-weight:400; }
+    .hero-copy { max-width:530px; color:var(--muted); font-size:16px; line-height:1.8; margin-bottom:29px; }
+    .hero-buttons { display:flex; flex-wrap:wrap; gap:12px; }
+    .tiny-proof { margin-top:27px; color:var(--muted); font-size:12px; display:flex; gap:17px; flex-wrap:wrap; }
+    .tiny-proof span:before { content:"✓"; color:var(--green); font-weight:700; margin-right:7px; }
+    .hero-art { min-height:460px; display:grid; place-items:center; position:relative; }
+    .orbit { position:absolute; width:420px; height:420px; border:1px solid rgba(166,77,112,.19); border-radius:50%; transform:rotate(-18deg); }
+    .orbit:before,.orbit:after { content:""; position:absolute; border:1px dashed rgba(166,77,112,.18); border-radius:50%; inset:26px; }
+    .orbit:after { inset:57px; border-style:solid; }
+    .float-note { position:absolute; z-index:3; background:white; padding:11px 15px; border-radius:14px; box-shadow:var(--shadow); color:var(--plum); font-size:11px; font-weight:700; }
+    .float-note.note-one { top:35px; left:0; transform:rotate(-7deg); }
+    .float-note.note-two { bottom:40px; right:0; transform:rotate(6deg); }
+    .heart-doodle { position:absolute; top:65px; right:35px; color:var(--berry); font-size:33px; transform:rotate(15deg); }
+    .hero-card { position:relative; z-index:2; width:min(290px,78%); min-height:365px; background:#fffdf9; padding:15px; border-radius:8px; box-shadow:0 28px 70px rgba(58,34,53,.2); transform:rotate(4deg); }
+    .hero-card-inner { height:100%; min-height:335px; border:1px solid #e9cbd3; padding:25px 20px; text-align:center; display:flex; flex-direction:column; justify-content:center; align-items:center; background:linear-gradient(145deg,#fff7f3,#fffdf9 60%,#f9e7eb); position:relative; overflow:hidden; }
+    .hero-card-inner:before,.hero-card-inner:after { content:"✦"; position:absolute; color:#d99aae; font-size:19px; }
+    .hero-card-inner:before { top:15px; left:19px; }.hero-card-inner:after { bottom:15px; right:19px; }
+    .card-kicker { color:var(--berry); text-transform:uppercase; font-size:9px; letter-spacing:.22em; font-weight:700; margin-bottom:13px; }
+    .hero-card h2 { font:italic 38px/1.05 var(--serif); color:var(--plum); margin-bottom:14px; }
+    .hero-card p { font-family:var(--serif); color:#8b7180; font-size:15px; line-height:1.55; max-width:190px; }
+    .card-heart { color:var(--berry); font-size:35px; margin:8px 0; }
+    .card-sign { color:#a07f8e; font-size:10px; letter-spacing:.12em; text-transform:uppercase; margin-top:12px; }
+    .section { padding:88px 0; }
+    .section-soft { background:#fffdf9; }
+    .section-dark { background:var(--ink); color:white; }
+    .section-heading { max-width:670px; margin:0 auto 45px; text-align:center; }
+    .section-heading .eyebrow { margin-bottom:13px; }
+    h2.section-title { font:400 clamp(34px,4.2vw,53px)/1.08 var(--serif); letter-spacing:-.025em; margin-bottom:15px; }
+    .section-heading p { color:var(--muted); font-size:14px; line-height:1.8; margin:0 auto; max-width:560px; }
+    .section-dark .section-heading p { color:#c5b5c0; }
+    .occasion-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
+    .occasion { min-height:185px; padding:24px 20px; background:var(--cream); border:1px solid var(--line); border-radius:18px; transition:transform .2s, box-shadow .2s; }
+    .occasion:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
+    .occasion-icon { font-size:27px; width:49px; height:49px; border-radius:16px; display:grid; place-items:center; background:white; margin-bottom:19px; }
+    .occasion h3 { font:24px var(--serif); margin-bottom:7px; }
+    .occasion p { font-size:12px; color:var(--muted); margin:0; line-height:1.6; }
+    .demo-wrap { display:grid; grid-template-columns:.9fr 1.1fr; align-items:center; gap:64px; }
+    .demo-copy h2 { font:400 clamp(37px,4.5vw,55px)/1.08 var(--serif); margin-bottom:17px; }
+    .demo-copy p { color:var(--muted); font-size:14px; line-height:1.85; }
+    .demo-copy .btn { margin-top:12px; }
+    .demo-stage { min-height:380px; border-radius:26px; background:linear-gradient(135deg,#f6dfe5,#f8eee7 53%,#eadce9); display:grid; place-items:center; padding:32px; position:relative; overflow:hidden; }
+    .demo-stage:before,.demo-stage:after { content:""; position:absolute; border:1px solid rgba(166,77,112,.18); border-radius:50%; width:350px; height:350px; }
+    .demo-stage:after { width:430px; height:430px; }
+    .demo-envelope { width:min(340px,100%); height:220px; border-radius:6px; position:relative; background:#c97f98; box-shadow:0 20px 40px rgba(91,48,73,.2); display:grid; place-items:center; z-index:2; transition:transform .4s; }
+    .demo-envelope:before { content:""; position:absolute; top:0; left:0; right:0; height:0; border-left:170px solid transparent; border-right:170px solid transparent; border-top:116px solid #e4a6b7; transform-origin:top; transition:transform .5s; z-index:3; }
+    .demo-envelope:after { content:""; position:absolute; inset:0; background:linear-gradient(35deg,transparent 49.5%,rgba(255,255,255,.13) 50%,transparent 50.5%),linear-gradient(-35deg,transparent 49.5%,rgba(255,255,255,.13) 50%,transparent 50.5%); }
+    .demo-letter { position:absolute; z-index:2; width:82%; height:185px; background:#fffaf5; color:var(--plum); text-align:center; padding:23px 20px; transition:transform .55s cubic-bezier(.2,.8,.2,1); box-shadow:0 8px 18px rgba(45,24,41,.12); }
+    .demo-letter small { color:var(--berry); font-size:9px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    .demo-letter h3 { font:italic 30px var(--serif); margin:12px 0 8px; }
+    .demo-letter p { font:13px var(--serif); color:#8c7382; margin:0; }
+    .demo-envelope.open:before { transform:rotateX(180deg); z-index:1; }
+    .demo-envelope.open .demo-letter { transform:translateY(-118px); }
+    .demo-instruction { position:absolute; bottom:20px; z-index:4; color:#78596b; font-size:11px; font-weight:700; }
+    .demo-open { position:absolute; inset:0; z-index:5; opacity:0; }
+    .sample-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .sample-card { overflow:hidden; background:white; border:1px solid var(--line); border-radius:19px; box-shadow:0 10px 30px rgba(58,34,53,.06); display:flex; flex-direction:column; }
+    .sample-visual { min-height:220px; padding:23px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; isolation:isolate; }
+    .sample-visual:before,.sample-visual:after { content:""; position:absolute; z-index:-1; border:1px solid currentColor; opacity:.2; border-radius:50%; width:220px; height:220px; }
+    .sample-visual:before { top:-145px; left:-90px; }.sample-visual:after { bottom:-165px; right:-90px; }
+    .sample-visual h3 { font:400 32px/1.05 var(--serif); margin:10px 0; }
+    .sample-visual p { max-width:245px; margin:0; font:13px/1.6 var(--serif); }
+    .sample-kicker,.sample-sign { font-size:9px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    .sample-sign { margin-top:17px; opacity:.75; }
+    .sample-symbol { font-size:30px; line-height:1; }
+    .visual-love { color:#fff1f1; background:radial-gradient(circle at 50% 20%,#70405f,#2d1a32 72%); }
+    .visual-love h3 { font-style:italic; }
+    .visual-birthday { color:#653b45; background:radial-gradient(circle at 20% 15%,#fff6bd 0 5%,transparent 6%),radial-gradient(circle at 80% 22%,#fff 0 4%,transparent 5%),linear-gradient(145deg,#ffd2b8,#f7a9b9); }
+    .visual-birthday h3 { font-size:37px; text-transform:uppercase; letter-spacing:.02em; }
+    .visual-anniversary { color:#fff1d6; background:linear-gradient(145deg,#16243b,#38405d); }
+    .visual-anniversary h3 { font-style:italic; }
+    .visual-anniversary .sample-symbol { color:#e9c78b; }
+    .visual-friends { color:#244b5b; background:linear-gradient(145deg,#e0f2f0,#c6def4); }
+    .visual-friends h3 { transform:rotate(-3deg); }
+    .visual-graduation { color:#fff7dc; background:linear-gradient(145deg,#202943,#4d5871); }
+    .visual-graduation h3 { font-size:35px; }
+    .visual-graduation .sample-symbol { color:#f2cf83; }
+    .visual-thanks { color:#314d3c; background:linear-gradient(145deg,#f1f1df,#c9ddc5); }
+    .visual-thanks h3 { font-style:italic; }
+    .visual-apology { color:#40506a; background:linear-gradient(145deg,#eff4fa,#cbd9ec); }
+    .visual-apology h3 { font-size:30px; }
+    .visual-encourage { color:#573f53; background:linear-gradient(145deg,#f6e5ec,#e8d8f3); }
+    .visual-encourage h3 { font-style:italic; }
+    .visual-family { color:#674833; background:linear-gradient(145deg,#f8e4c7,#f2c9a7); }
+    .visual-family h3 { font-size:30px; }
+    .visual-wedding { color:#6b4b4c; background:radial-gradient(circle at 50% 15%,#fffdf4 0 3%,transparent 4%),linear-gradient(145deg,#f9eadb,#e7c7b8); }
+    .visual-wedding h3 { font-size:38px; font-style:italic; }
+    .visual-wedding .sample-symbol { color:#9c6f55; }
+    .visual-event { color:#f9f4e9; background:radial-gradient(circle at 80% 18%,rgba(255,218,145,.35),transparent 23%),linear-gradient(145deg,#263c4a,#496a68); }
+    .visual-event h3 { font-size:36px; text-transform:uppercase; letter-spacing:.02em; }
+    .visual-event .sample-symbol { color:#f2d59b; }
+    .visual-rsvp { color:#3f4a5c; background:linear-gradient(145deg,#e8e9f4,#c8d6e9); }
+    .visual-rsvp h3 { font-size:36px; font-style:italic; }
+    .visual-rsvp .sample-symbol { color:#4f7c74; width:42px; height:42px; border:1px solid currentColor; border-radius:50%; display:grid; place-items:center; margin-bottom:7px; }
+    .sample-info { padding:18px 18px 17px; display:flex; flex-direction:column; flex:1; }
+    .sample-info h3 { font:23px var(--serif); margin:0 0 6px; }
+    .sample-info p { color:var(--muted); font-size:11px; line-height:1.7; margin:0 0 16px; flex:1; }
+    .sample-info .btn { width:100%; }
+    .whatsapp-float { position:fixed; z-index:80; right:22px; bottom:22px; display:inline-flex; align-items:center; gap:10px; padding:14px 18px; border-radius:999px; background:#188c59; color:white; font-size:12px; font-weight:700; box-shadow:0 12px 30px rgba(24,140,89,.3); transition:transform .2s,box-shadow .2s; }
+    .whatsapp-float:hover { transform:translateY(-3px); box-shadow:0 16px 35px rgba(24,140,89,.38); }
+    .whatsapp-icon { width:21px; height:21px; display:grid; place-items:center; border:1.5px solid rgba(255,255,255,.9); border-radius:50%; font-size:13px; }
+    .whatsapp-hint { color:var(--muted); font-size:10px; line-height:1.6; }
+    .pricing-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; align-items:stretch; }
+    .price-card { background:white; border:1px solid var(--line); border-radius:19px; padding:26px 22px 23px; display:flex; flex-direction:column; position:relative; }
+    .price-card.featured { background:#fff7f8; border:2px solid var(--berry); box-shadow:0 17px 45px rgba(166,77,112,.12); transform:translateY(-9px); }
+    .popular { position:absolute; top:-13px; left:50%; transform:translateX(-50%); border-radius:99px; padding:5px 13px; color:white; background:var(--berry); font-size:9px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; white-space:nowrap; }
+    .price-name { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--berry); }
+    .price-amount { font:48px var(--serif); line-height:1.1; margin:12px 0 4px; }
+    .price-amount span { font:12px var(--sans); color:var(--muted); }
+    .price-desc { min-height:44px; color:var(--muted); font-size:11px; line-height:1.65; margin:9px 0 18px; }
+    .price-list { list-style:none; padding:0; margin:0 0 23px; flex:1; }
+    .price-list li { padding:9px 0; border-top:1px solid #f1e8e9; font-size:11px; color:#625461; }
+    .price-list li:before { content:"✓"; color:var(--green); font-weight:700; margin-right:8px; }
+    .price-card .btn { width:100%; margin-top:auto; }
+    .price-footnote { text-align:center; color:var(--muted); font-size:11px; margin:28px 0 0; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:25px; counter-reset:steps; }
+    .step { padding:26px; border-top:1px solid rgba(233,167,184,.5); position:relative; }
+    .step-number { font:italic 34px var(--serif); color:var(--peach); margin-bottom:18px; }
+    .step h3 { font:25px var(--serif); margin-bottom:9px; }
+    .step p { color:#c5b5c0; font-size:12px; line-height:1.8; margin:0; }
+    .extras-layout { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:start; }
+    .extras-layout h2 { font:400 42px/1.1 var(--serif); margin-bottom:14px; }
+    .extras-layout p { color:var(--muted); font-size:13px; line-height:1.8; }
+    .extras-list { border-top:1px solid var(--line); }
+    .extra-row { display:flex; justify-content:space-between; gap:20px; padding:15px 0; border-bottom:1px solid var(--line); font-size:13px; }
+    .extra-row strong { color:var(--berry); white-space:nowrap; }
+    .faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    details { padding:18px 20px; border:1px solid var(--line); border-radius:14px; background:white; }
+    summary { cursor:pointer; list-style:none; font-weight:700; font-size:13px; display:flex; justify-content:space-between; gap:14px; }
+    summary::-webkit-details-marker { display:none; }
+    summary:after { content:"＋"; color:var(--berry); font-size:18px; line-height:1; }
+    details[open] summary:after { content:"−"; }
+    details p { margin:12px 0 0; font-size:12px; color:var(--muted); line-height:1.8; }
+    .order-section { background:#f7e8e9; }
+    .order-panel { display:grid; grid-template-columns:.8fr 1.2fr; gap:55px; background:var(--paper); border:1px solid #ecd8df; border-radius:24px; padding:42px; box-shadow:var(--shadow); }
+    .order-intro h2 { font:400 43px/1.08 var(--serif); margin-bottom:16px; }
+    .order-intro p { color:var(--muted); font-size:13px; line-height:1.8; }
+    .order-note { margin-top:24px; padding:15px; background:#fbf0f2; border-radius:12px; color:#725b69; font-size:11px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .field { display:flex; flex-direction:column; gap:6px; }
+    .field.full { grid-column:1/-1; }
+    label { color:#574656; font-size:11px; font-weight:700; }
+    input,select,textarea { width:100%; border:1px solid #e8dce0; background:#fffdfa; border-radius:10px; padding:12px 13px; color:var(--ink); font-size:12px; outline:none; }
+    input:focus,select:focus,textarea:focus { border-color:var(--berry); box-shadow:0 0 0 3px rgba(166,77,112,.1); }
+    textarea { min-height:105px; resize:vertical; }
+    .form-help { font-size:10px; color:var(--muted); }
+    .form-submit { grid-column:1/-1; display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:5px; }
+    .form-status { grid-column:1/-1; min-height:18px; font-size:12px; color:var(--green); }
+    footer { background:var(--ink); color:#fff5f1; padding:52px 0 24px; }
+    .footer-top { display:flex; justify-content:space-between; gap:30px; padding-bottom:37px; border-bottom:1px solid rgba(255,255,255,.14); }
+    .footer-brand p { max-width:300px; color:#c5b5c0; font-size:12px; line-height:1.8; margin:15px 0 0; }
+    .footer-links { display:flex; gap:60px; }
+    .footer-links h4 { color:var(--peach); font-size:10px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:13px; }
+    .footer-links a { display:block; color:#d4c5ce; font-size:12px; margin:9px 0; }
+    .footer-links a:hover { color:white; }
+    .footer-bottom { display:flex; justify-content:space-between; gap:15px; padding-top:20px; color:#a995a5; font-size:10px; }
+    .legal-section { background:#fffdf9; border-top:1px solid var(--line); }
+    .legal-section.legal-tint { background:#fbf1f2; }
+    .legal-wrap { max-width:960px; margin:0 auto; }
+    .legal-card { background:white; border:1px solid var(--line); border-radius:22px; padding:38px; box-shadow:var(--shadow); }
+    .legal-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:24px; }
+    .legal-heading h2 { font:400 clamp(35px,4.3vw,48px)/1.08 var(--serif); margin:0 0 10px; }
+    .legal-heading p { color:var(--muted); font-size:13px; line-height:1.8; max-width:650px; margin:0; }
+    .legal-updated { color:var(--berry); font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; padding:8px 11px; border-radius:99px; background:#fff4f5; }
+    .legal-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px 34px; }
+    .legal-block { min-width:0; }
+    .legal-block h3 { font:23px/1.2 var(--serif); margin:0 0 9px; color:var(--plum); }
+    .legal-block p, .legal-block li { color:#6f626d; font-size:12px; line-height:1.85; }
+    .legal-block p { margin:0 0 9px; }
+    .legal-block ul { padding-left:18px; margin:7px 0 0; }
+    .legal-block li { margin:4px 0; }
+    .legal-block a { color:var(--berry); text-decoration:underline; text-underline-offset:2px; }
+    .legal-note { margin-top:26px; padding:16px 18px; border-radius:13px; background:#fbf0f2; color:#725b69; font-size:11px; line-height:1.8; }
+    .legal-note strong { color:var(--plum); }
+    .policy-consent label { display:flex; align-items:flex-start; gap:10px; line-height:1.7; }
+    .policy-consent input[type="checkbox"] { width:16px; height:16px; flex:0 0 auto; margin:2px 0 0; accent-color:var(--berry); }
+    .policy-consent a { color:var(--berry); text-decoration:underline; text-underline-offset:2px; }
+    .legal-dialog {
+      width:min(960px, calc(100vw - 28px)); max-width:none; max-height:88vh;
+      margin:auto; padding:0; border:0; border-radius:22px; overflow-y:auto;
+      color:var(--ink); background:#fffdf9; box-shadow:0 30px 90px rgba(24,13,25,.3);
+    }
+    .legal-dialog::backdrop { background:rgba(24,13,25,.68); backdrop-filter:blur(5px); }
+    .legal-dialog-header {
+      position:sticky; top:0; z-index:5; display:flex; justify-content:space-between;
+      align-items:center; gap:16px; padding:13px 20px; background:rgba(255,253,249,.96);
+      border-bottom:1px solid var(--line); backdrop-filter:blur(12px);
+      color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.04em;
+    }
+    .legal-close { border:0; border-radius:999px; padding:9px 14px; background:var(--ink); color:white; font-size:11px; font-weight:700; }
+    .legal-close:hover { background:var(--berry); }
+    .legal-dialog .container { width:min(100% - 28px, 900px); }
+    .legal-dialog .legal-card { border:0; border-radius:0; box-shadow:none; padding:26px 10px 38px; }
+    .legal-dialog :focus-visible { outline:2px solid var(--berry); outline-offset:3px; }
+    @media (max-width:600px) {
+      .legal-dialog { width:calc(100vw - 16px); max-height:92vh; border-radius:16px; }
+      .legal-dialog-header { padding:11px 13px; }
+      .legal-dialog .container { width:calc(100% - 22px); }
+      .legal-dialog .legal-card { padding:20px 3px 28px; }
+    }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @media (max-width:960px) {
+      .hero-grid { gap:25px; }.hero-art { min-height:400px; }.orbit { width:360px; height:360px; }
+      .pricing-grid { grid-template-columns:repeat(2,1fr); gap:18px; }.price-card.featured { transform:none; }
+      .occasion-grid { grid-template-columns:repeat(2,1fr); }.sample-grid { grid-template-columns:repeat(2,1fr); }
+      .order-panel { gap:30px; padding:30px; }
+    }
+    @media (max-width:740px) {
+      .container { width:min(100% - 32px, 560px); }
+      .nav { min-height:68px; }.menu-toggle { display:inline-flex; }
+      .nav-links { display:none; position:absolute; top:68px; left:0; right:0; padding:18px 22px 22px; background:var(--cream); border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:0; box-shadow:0 12px 22px rgba(40,27,44,.08); }
+      .nav-links.open { display:flex; }.nav-links a { padding:11px 0; border-bottom:1px solid var(--line); }
+      .nav-actions .btn { display:none; }
+      .hero { padding:62px 0 50px; }.hero-grid { grid-template-columns:1fr; gap:15px; }.hero-art { min-height:380px; margin-top:3px; }
+      .hero-card { width:250px; min-height:320px; }.hero-card-inner { min-height:290px; }.hero-card h2 { font-size:33px; }
+      .orbit { width:330px; height:330px; }.float-note.note-one { left:10px; top:16px; }.float-note.note-two { right:5px; bottom:15px; }
+      .section { padding:67px 0; }.demo-wrap { grid-template-columns:1fr; gap:26px; }.demo-stage { min-height:340px; }.whatsapp-float { right:14px; bottom:14px; padding:12px 15px; }
+      .steps { grid-template-columns:1fr; gap:8px; }.step { padding:19px 8px; }
+      .extras-layout { grid-template-columns:1fr; gap:22px; }.faq-grid { grid-template-columns:1fr; }
+      .order-panel { grid-template-columns:1fr; padding:25px 20px; gap:18px; }.order-intro h2 { font-size:37px; }
+      .footer-top { flex-direction:column; }.footer-links { gap:45px; }.footer-bottom { flex-direction:column; }
+    }
+    @media (max-width:480px) {
+      .announcement { font-size:10px; }.brand { font-size:18px; }.hero h1 { font-size:51px; }.hero-copy { font-size:14px; }
+      .hero-buttons .btn { width:100%; }.tiny-proof { gap:9px 14px; font-size:10px; }
+      .occasion-grid { gap:10px; }.occasion { padding:18px 15px; min-height:170px; }.occasion h3 { font-size:21px; }.sample-grid { grid-template-columns:1fr; }.sample-visual { min-height:205px; }
+      .pricing-grid { grid-template-columns:1fr; }.price-card { padding:25px; }.price-desc { min-height:0; }
+      .form-grid { grid-template-columns:1fr; }.field.full { grid-column:auto; }.form-submit { grid-column:auto; }.form-submit .btn { width:100%; }
+      .footer-links { gap:28px; }
+      .legal-card { padding:24px 20px; }.legal-grid { grid-template-columns:1fr; gap:22px; }.legal-heading { margin-bottom:19px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }.reveal { opacity:1; transform:none; } }
+  </style>
+</head>
+<body>
+  <div class="announcement">Thoughtful moments, beautifully shared. <strong>Digital cards & event invites from K15.</strong></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="LittleLink Studio home"><span class="brand-mark">l</span><span>littlelink<small>digital card studio</small></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#occasions">Occasions</a><a href="#examples">Card examples</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#faq">FAQs</a>
+      </nav>
+      <div class="nav-actions"><a class="btn btn-primary btn-small" href="https://wa.me/260963776454?text=Hi%20LittleLink%20Studio%2C%20I%27d%20like%20to%20ask%20about%20a%20digital%20card." target="_blank" rel="noopener noreferrer">WhatsApp us ↗</a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu ☰</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <div class="eyebrow">A little link. A lot of feeling.</div>
+          <h1>Make their day<br>feel <em>extra special.</em></h1>
+          <p class="hero-copy">Not just a card. A little experience made just for them. We create personalised digital cards, event invitations, announcements and simple RSVP pages that guests can open and share from anywhere.</p>
+          <div class="hero-buttons"><a class="btn btn-primary" href="#examples">Explore card examples <span>→</span></a><a class="btn btn-light" href="https://wa.me/260963776454?text=Hi%20LittleLink%20Studio%2C%20I%27d%20like%20to%20create%20a%20digital%20card." target="_blank" rel="noopener noreferrer">DM us on WhatsApp</a></div>
+          <div class="tiny-proof"><span>Made personally for you</span><span>Easy to share</span><span>Prices in ZMW</span></div>
+        </div>
+        <div class="hero-art reveal visible" aria-label="Preview of a personalised digital card">
+          <div class="orbit"></div><div class="heart-doodle">♡</div>
+          <div class="float-note note-one">made with meaning ✦</div>
+          <div class="hero-card"><div class="hero-card-inner"><div class="card-kicker">A little something for you</div><h2>Just because<br>it's you.</h2><div class="card-heart">♡</div><p>Some people make ordinary days feel like something worth remembering.</p><div class="card-sign">made especially for you</div></div></div>
+          <div class="float-note note-two">open anywhere · share everywhere</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="occasions">
+      <div class="container">
+        <div class="section-heading reveal"><div class="eyebrow">For every kind of feeling</div><h2 class="section-title">Whatever the moment,<br>make it memorable.</h2><p>Celebrate someone, share important news, invite guests or collect RSVPs with a link that is easy to send and open.</p></div>
+        <div class="occasion-grid">
+          <article class="occasion reveal"><div class="occasion-icon">💗</div><h3>Love & romance</h3><p>Love letters, anniversaries, proposals and just-because surprises.</p></article>
+          <article class="occasion reveal"><div class="occasion-icon">🎂</div><h3>Birthdays</h3><p>A personal birthday page filled with photos, wishes and music.</p></article>
+          <article class="occasion reveal"><div class="occasion-icon">🥂</div><h3>Celebrations</h3><p>Graduations, achievements, new beginnings and big milestones.</p></article>
+          <article class="occasion reveal"><div class="occasion-icon">🫶</div><h3>Friends & family</h3><p>Thank-you notes, friendship cards, apologies and encouragement.</p></article>
+          <article class="occasion reveal"><div class="occasion-icon">💌</div><h3>Digital invitations</h3><p>Wedding, birthday, baby shower and special-event invitations.</p></article>
+          <article class="occasion reveal"><div class="occasion-icon">📣</div><h3>Event announcements</h3><p>Launches, parties, church events, community gatherings and announcements.</p></article>
+          <article class="occasion reveal"><div class="occasion-icon">✅</div><h3>RSVP pages</h3><p>Simple guest response pages with RSVP buttons linked to your WhatsApp.</p></article>
+          <article class="occasion reveal"><div class="occasion-icon">🗓️</div><h3>Save the date</h3><p>Share the date, time and venue before sending the full invitation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="examples">
+      <div class="container">
+        <div class="section-heading reveal"><div class="eyebrow">Real ideas for real moments</div><h2 class="section-title">Choose your moment.<br>We'll make it yours.</h2><p>Each sample has its own look, message and personality. Browse heartfelt cards, event invitations and RSVP concepts, then tap an example to start your order.</p></div>
+        <div class="sample-grid">
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-love"><span class="sample-kicker">A LETTER FOR YOU</span><div class="sample-symbol">♡</div><h3>My favourite<br>person.</h3><p>Even ordinary days feel special when I get to share them with you.</p><span class="sample-sign">with all my love</span></div>
+            <div class="sample-info"><h3>Love letter</h3><p>A romantic, envelope-style message for your partner, crush or someone who means the world to you.</p><a class="btn btn-light sample-order" href="#order" data-occasion="Love / romance" data-idea="I'd love a romantic digital love letter. Use a warm, elegant design with a heartfelt message, a personal name and a sweet closing. I will provide the exact message and photos after we chat.">Make one like this ↗</a></div>
+          </article>
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-birthday"><span class="sample-kicker">TODAY IS ALL ABOUT YOU</span><div class="sample-symbol">✦ 🎂 ✦</div><h3>It's your<br>BIG day!</h3><p>More laughter, more memories, more reasons to smile.</p><span class="sample-sign">make a wish</span></div>
+            <div class="sample-info"><h3>Birthday surprise</h3><p>A bright birthday page with a countdown feel, photos, music and a message made for the celebrant.</p><a class="btn btn-light sample-order" href="#order" data-occasion="Birthday" data-idea="I'd like a cheerful birthday digital card. Use colourful birthday styling, a personalised birthday message, and space for photos and a favourite song.">Make one like this ↗</a></div>
+          </article>
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-anniversary"><span class="sample-kicker">ANOTHER CHAPTER OF US</span><div class="sample-symbol">✧</div><h3>Still choosing<br>you.</h3><p>One more year, a thousand little moments, and a love I'd choose again.</p><span class="sample-sign">always & forever</span></div>
+            <div class="sample-info"><h3>Anniversary keepsake</h3><p>A more intimate, elegant design celebrating your time together and favourite shared memories.</p><a class="btn btn-light sample-order" href="#order" data-occasion="Anniversary" data-idea="I'd like an anniversary keepsake. Make it elegant and romantic, with a timeline or memory section, a personal message and our photos.">Make one like this ↗</a></div>
+          </article>
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-friends"><span class="sample-kicker">A NOTE FOR MY PERSON</span><div class="sample-symbol">☀</div><h3>Life's better<br>with you in it.</h3><p>Thanks for making the hard days lighter and the good days unforgettable.</p><span class="sample-sign">best-friend energy</span></div>
+            <div class="sample-info"><h3>Friendship card</h3><p>A playful, colourful card for your best friend, favourite cousin or someone who always shows up.</p><a class="btn btn-light sample-order" href="#order" data-occasion="Friendship" data-idea="I'd like a fun friendship card. Keep it warm and playful, with an inside-joke feel, a personal note and optional photos.">Make one like this ↗</a></div>
+          </article>
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-graduation"><span class="sample-kicker">THE NEXT CHAPTER STARTS NOW</span><div class="sample-symbol">✦ 🎓 ✦</div><h3>You<br>did it!</h3><p>Every late night led to this moment. Go make the world yours.</p><span class="sample-sign">so proud of you</span></div>
+            <div class="sample-info"><h3>Graduation & achievement</h3><p>A celebratory design for graduation, a new job, passing exams or reaching a big personal goal.</p><a class="btn btn-light sample-order" href="#order" data-occasion="Graduation / achievement" data-idea="I'd like a graduation or achievement card. Make it celebratory and polished, with their name, achievement, a proud message and optional photos.">Make one like this ↗</a></div>
+          </article>
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-thanks"><span class="sample-kicker">A SMALL NOTE OF GRATITUDE</span><div class="sample-symbol">❀</div><h3>Thank you<br>for being you.</h3><p>Your kindness made a bigger difference than you know.</p><span class="sample-sign">with gratitude</span></div>
+            <div class="sample-info"><h3>Thank-you note</h3><p>A graceful, personal way to appreciate a friend, family member, mentor or someone who helped you.</p><a class="btn btn-light sample-order" href="#order" data-occasion="Thank you" data-idea="I'd like a thoughtful thank-you digital card. Use a calm, elegant design and help me express genuine appreciation for what this person has done.">Make one like this ↗</a></div>
+          </article>
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-apology"><span class="sample-kicker">A MESSAGE FROM THE HEART</span><div class="sample-symbol">☁</div><h3>Can we<br>talk?</h3><p>I care about us. I'm ready to listen, understand and do better.</p><span class="sample-sign">one honest step</span></div>
+            <div class="sample-info"><h3>Heartfelt apology</h3><p>A gentle, sincere design for saying sorry, opening a conversation and showing that you care.</p><a class="btn btn-light sample-order" href="#order" data-occasion="Apology / encouragement" data-idea="I'd like a gentle apology card. Keep the wording sincere and respectful, with a calm design that communicates care and accountability.">Make one like this ↗</a></div>
+          </article>
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-encourage"><span class="sample-kicker">A LITTLE REMINDER</span><div class="sample-symbol">✧</div><h3>You've got<br>this.</h3><p>Take it one step at a time. I'm proud of you, and I'm in your corner.</p><span class="sample-sign">keep going</span></div>
+            <div class="sample-info"><h3>Encouragement boost</h3><p>A supportive digital note for someone facing a challenge, starting over or needing a reminder that they're not alone.</p><a class="btn btn-light sample-order" href="#order" data-occasion="Apology / encouragement" data-idea="I'd like an encouraging digital card. Make it uplifting and reassuring, with a supportive personal message and a gentle visual style.">Make one like this ↗</a></div>
+          </article>
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-family"><span class="sample-kicker">FOR THE ONES WHO FEEL LIKE HOME</span><div class="sample-symbol">♡</div><h3>Our kind<br>of forever.</h3><p>Different stories, one family, and a lifetime of little memories.</p><span class="sample-sign">family, always</span></div>
+            <div class="sample-info"><h3>Family appreciation</h3><p>A warm keepsake for parents, siblings and family milestones, filled with shared memories and heartfelt words.</p><a class="btn btn-light sample-order" href="#order" data-occasion="Family appreciation" data-idea="I'd like a family appreciation card. Make it warm and personal, with a family message, shared memories and optional family photos.">Make one like this ↗</a></div>
+          </article>
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-wedding"><span class="sample-kicker">TOGETHER WITH OUR FAMILIES</span><div class="sample-symbol">✧</div><h3>Save the<br>date.</h3><p>Join us as we begin our forever. Your presence would mean the world.</p><span class="sample-sign">an invitation to celebrate</span></div>
+            <div class="sample-info"><h3>Wedding invitation</h3><p>An elegant digital invitation with the couple's names, wedding date, venue and a button guests can use to RSVP.</p><a class="btn btn-light sample-order" href="#order" data-occasion="Wedding / event invitation" data-idea="I'd like a digital wedding invitation. Please include the couple's names, date, time, venue, optional dress code and an RSVP button that opens our chosen WhatsApp number. I will provide the details and RSVP contact.">Make one like this ↗</a></div>
+          </article>
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-event"><span class="sample-kicker">YOU'RE INVITED</span><div class="sample-symbol">✦ ✦ ✦</div><h3>Let's make<br>memories!</h3><p>A day to connect, celebrate and enjoy something special together.</p><span class="sample-sign">date · time · venue</span></div>
+            <div class="sample-info"><h3>Event announcement</h3><p>A bold announcement page for parties, launches, church programmes, community events and special gatherings.</p><a class="btn btn-light sample-order" href="#order" data-occasion="Event announcement" data-idea="I'd like a digital event announcement page. Make it clear and eye-catching, with the event title, date, time, venue, short description and contact information.">Make one like this ↗</a></div>
+          </article>
+          <article class="sample-card reveal">
+            <div class="sample-visual visual-rsvp"><span class="sample-kicker">KINDLY RESPOND</span><div class="sample-symbol">✓</div><h3>Will you<br>join us?</h3><p>We'd love to have you there. Let us know if you can make it.</p><span class="sample-sign">your reply matters</span></div>
+            <div class="sample-info"><h3>RSVP mini-page</h3><p>A simple event page with key details and an RSVP button that opens a prefilled WhatsApp reply to the host.</p><a class="btn btn-light sample-order" href="#order" data-occasion="RSVP page" data-idea="I'd like a simple RSVP page for my event. Include the event name, date, time, venue, guest response prompt and a button that sends the RSVP to the WhatsApp number I provide.">Make one like this ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preview">
+      <div class="container demo-wrap">
+        <div class="demo-copy reveal"><div class="eyebrow">A little preview</div><h2>It's the feeling<br>when they <em>open it.</em></h2><p>Your digital experience can reveal a heartfelt message, show favourite photos, play a song, share event details or help invited guests respond with an RSVP button.</p><p>Every design is personalised to the occasion and the person receiving it.</p><a class="btn btn-dark" href="#order">Make one for someone <span>→</span></a></div>
+        <div class="demo-stage reveal"><button class="demo-open" id="demoOpen" aria-label="Open the sample digital card"></button><div class="demo-envelope" id="demoEnvelope"><div class="demo-letter"><small>A note just for you</small><h3>You matter.</h3><p>Some feelings deserve more than a text message. ♡</p></div></div><div class="demo-instruction" id="demoInstruction">TAP ANYWHERE TO OPEN THE SAMPLE ♡</div></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="pricing">
+      <div class="container">
+        <div class="section-heading reveal"><div class="eyebrow">Simple, honest pricing</div><h2 class="section-title">A little something<br>for every budget.</h2><p>Choose the level of personalisation you want for cards, invitations, event announcements or RSVP pages. Every package is a one-time payment, with no monthly subscription.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card reveal"><div class="price-name">Mini</div><div class="price-amount">K15</div><p class="price-desc">A simple, lovely digital greeting for a thoughtful little moment.</p><ul class="price-list"><li>Personalised name and message</li><li>Beautiful ready-made design</li><li>Digital card or simple event announcement option</li><li>Shareable link</li><li>One small revision</li></ul><a class="btn btn-light choose-plan" href="#order" data-plan="Mini — K15">Choose Mini</a></article>
+          <article class="price-card reveal"><div class="price-name">Classic</div><div class="price-amount">K25</div><p class="price-desc">A personalised mini-page with a few extra details.</p><ul class="price-list"><li>Everything in Mini</li><li>Up to 2 photos</li><li>Gentle animations</li><li>Simple music embed</li><li>Personalised invitation page with event details</li><li>One revision</li></ul><a class="btn btn-light choose-plan" href="#order" data-plan="Classic — K25">Choose Classic</a></article>
+          <article class="price-card featured reveal"><div class="popular">Most loved</div><div class="price-name">Interactive</div><div class="price-amount">K35</div><p class="price-desc">A fun interactive card with a little more personality.</p><ul class="price-list"><li>Everything in Classic</li><li>Up to 4 photos</li><li>Envelope or message reveal</li><li>Multiple message sections</li><li>Event RSVP button linked to the host's WhatsApp</li><li>Custom colours</li><li>One revision</li></ul><a class="btn btn-primary choose-plan" href="#order" data-plan="Interactive — K35">Choose Interactive</a></article>
+          <article class="price-card reveal"><div class="price-name">Signature</div><div class="price-amount">K40</div><p class="price-desc">Our most personalised option, with a custom look and extra polish.</p><ul class="price-list"><li>Custom visual theme</li><li>Up to 5 photos</li><li>Music of your choice</li><li>Custom invitation or RSVP mini-page</li><li>RSVP button linked to the host's WhatsApp</li><li>Two revisions</li></ul><a class="btn btn-light choose-plan" href="#order" data-plan="Signature — K40">Choose Signature</a></article>
+        </div>
+        <p class="price-footnote">All prices are in Zambian Kwacha (ZMW). Every package is below K45 and is a one-time payment. These packages can be used for digital cards, invitations, announcements and simple RSVP pages. RSVP buttons open a WhatsApp chat with the event host; the host must provide the RSVP number. Any extra work is confirmed before we begin.</p>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="how">
+      <div class="container">
+        <div class="section-heading reveal"><div class="eyebrow">Easy from start to finish</div><h2 class="section-title">Three little steps.<br>One big reaction.</h2><p>We take care of the design and build. You bring the occasion, the details and the meaning.</p></div>
+        <div class="steps">
+          <article class="step reveal"><div class="step-number">01</div><h3>Tell us your idea</h3><p>Choose a package and tell us whether you need a card, invitation, announcement or RSVP page. Share the important details and the feeling you want to create.</p></article>
+          <article class="step reveal"><div class="step-number">02</div><h3>We make it yours</h3><p>Send your wording, photos and event information. We build your page and share a preview for the included revisions.</p></article>
+          <article class="step reveal"><div class="step-number">03</div><h3>Send the surprise</h3><p>Once approved and paid for, you receive a shareable link. Send it to your guests or the person you are celebrating.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="extras">
+      <div class="container extras-layout">
+        <div class="reveal"><div class="eyebrow">Make it even more personal</div><h2>Little extras.<br>More of the magic.</h2><p>Start with a package and add only what you need. We'll confirm the final price before we begin.</p></div>
+        <div class="extras-list reveal"><div class="extra-row"><span>Extra photo set</span><strong>+ K5</strong></div><div class="extra-row"><span>Custom background music setup</span><strong>+ K5</strong></div><div class="extra-row"><span>Additional revision</span><strong>+ K5</strong></div><div class="extra-row"><span>Urgent delivery (subject to availability)</span><strong>+ K10</strong></div><div class="extra-row"><span>Extra interactive feature</span><strong>+ K10</strong></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-heading reveal"><div class="eyebrow">Good to know</div><h2 class="section-title">A few things you<br>might be wondering.</h2></div>
+        <div class="faq-grid">
+          <details class="reveal"><summary>Is this a physical card?</summary><p>No. It's a digital card or mini-website. You receive a link that can be opened on a phone, tablet or computer and shared through WhatsApp or social media.</p></details>
+          <details class="reveal"><summary>How do I send photos and music?</summary><p>After we confirm your order, we'll tell you how to send your photos, message and preferred song. Please only send media you have permission to use.</p></details>
+          <details class="reveal"><summary>How long does it take?</summary><p>As a starting estimate: Mini within 24 hours, Classic within 1–2 days, Interactive within 2–3 days and Signature within 2–3 days after we receive all required content and payment. We'll confirm your delivery date before starting.</p></details>
+          <details class="reveal"><summary>Can you make digital invitations and RSVP pages?</summary><p>Yes. We can create wedding and birthday invitations, event announcements and simple RSVP pages. Guests can tap an RSVP button that opens a prefilled WhatsApp reply to the host. You must provide the WhatsApp number that should receive replies.</p></details>
+          <details class="reveal"><summary>Will the RSVP page automatically count guest replies?</summary><p>The affordable RSVP option sends guest responses to the WhatsApp number you provide. Automatic guest lists or dashboards are not included in the launch packages; ask us if you need a more advanced RSVP system.</p></details>
+          <details class="reveal"><summary>Can I request a design that's not shown?</summary><p>Yes. Choose Signature or describe your idea in the order form. We'll review it and confirm any extra cost before work begins.</p></details>
+          <details class="reveal"><summary>How long will my card link stay online?</summary><p>The launch offer includes 12 months of hosting for the card link. Renewal options and any applicable fees will be confirmed before your order is accepted.</p></details>
+          <details class="reveal"><summary>How do I pay?</summary><p>Send your order request through the form or message us directly on WhatsApp. We'll confirm the order and payment instructions in the chat. Only pay after you've received confirmation from our official WhatsApp number.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order">
+      <div class="container">
+        <div class="order-panel reveal">
+          <div class="order-intro"><div class="eyebrow">Let's make their day</div><h2>Start your<br>little surprise.</h2><p>Tell us a little about what you're imagining. We'll review the details, confirm the price and delivery date, then guide you through the next step.</p><div class="order-note"><strong>Your order goes straight to WhatsApp</strong><br>Fill in the details and tap the button. WhatsApp will open a ready-to-send message to <strong>+260 963 776 454</strong>. For invitations and RSVP pages, include the event date, venue and the host's WhatsApp number for guest replies. Check the message and press Send.</div></div>
+          <form class="form-grid" id="orderForm">
+            <div class="field"><label for="customerName">Your name *</label><input id="customerName" name="customerName" type="text" autocomplete="name" placeholder="Your name" required></div>
+            <div class="field"><label for="whatsapp">WhatsApp number *</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="e.g. +260 97..." required></div>
+            <div class="field"><label for="package">Choose a package *</label><select id="package" name="package" required><option value="">Select a package</option><option>Mini — K15</option><option>Classic — K25</option><option>Interactive — K35</option><option>Signature — K40</option><option>Not sure — help me choose</option></select></div>
+            <div class="field"><label for="occasion">What's the occasion? *</label><select id="occasion" name="occasion" required><option value="">Choose an occasion</option><option>Love / romance</option><option>Birthday</option><option>Anniversary</option><option>Friendship</option><option>Thank you</option><option>Apology / encouragement</option><option>Graduation / achievement</option><option>Family appreciation</option><option>Just because / surprise</option><option>Wedding / event invitation</option><option>Event announcement</option><option>RSVP page</option><option>Save the date</option><option>Other</option></select></div>
+            <div class="field"><label for="recipient">Who is it for? / Event host</label><input id="recipient" name="recipient" type="text" placeholder="Recipient, couple or host name"></div>
+            <div class="field"><label for="deadline">When do you need it?</label><input id="deadline" name="deadline" type="date"></div>
+            <div class="field"><label for="eventDate">Event date (if applicable)</label><input id="eventDate" name="eventDate" type="date"></div>
+            <div class="field"><label for="eventTime">Event time (if applicable)</label><input id="eventTime" name="eventTime" type="text" placeholder="e.g. 14:00 / 2:00 PM"></div>
+            <div class="field"><label for="venue">Venue / event location</label><input id="venue" name="venue" type="text" placeholder="Venue name, address or online link"></div>
+            <div class="field"><label for="rsvpNumber">RSVP WhatsApp number</label><input id="rsvpNumber" name="rsvpNumber" type="tel" placeholder="Number guests should reply to"></div>
+            <div class="field full"><label for="idea">Tell us what you have in mind *</label><textarea id="idea" name="idea" placeholder="Describe the card or event, message, theme, colours, photos, dress code, guest instructions or anything special..." required></textarea><span class="form-help">For RSVP pages, provide the WhatsApp number guests should use to confirm attendance. You can send photos and music after we confirm your order.</span></div>
+            <div class="field full policy-consent"><label for="policyConsent"><input id="policyConsent" name="policyConsent" type="checkbox" value="yes" required> I have read and agree to the <a href="#terms" data-legal-open="terms" aria-haspopup="dialog" aria-controls="terms">Terms of Service</a> and acknowledge the <a href="#privacy" data-legal-open="privacy" aria-haspopup="dialog" aria-controls="privacy">Privacy Policy</a>. I confirm I have permission to share any other person's names, photos or messages included in my request.</label><span class="form-help">When you continue, your order details will be placed into a WhatsApp chat for you to review and send.</span></div>
+            <div class="form-submit"><button class="btn btn-primary" type="submit">Send order to WhatsApp <span>↗</span></button><span class="form-help">WhatsApp opens with your details filled in. Review and tap Send.</span></div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="legal-dialog" id="terms" aria-labelledby="termsTitle" aria-modal="true">
+    <div class="legal-dialog-header"><span>LittleLink Studio · Legal information</span><button class="legal-close" type="button" data-legal-close aria-label="Close Terms and Conditions">Close ×</button></div>
+    <div class="container legal-wrap">
+      <div class="legal-card">
+        <div class="legal-heading">
+          <div><div class="eyebrow">The important details</div><h2 id="termsTitle">Terms &amp; Conditions / Terms of Service</h2><p>These terms explain how LittleLink Studio accepts, creates and delivers digital cards, invitations, event announcements and RSVP pages.</p></div>
+          <span class="legal-updated">Last updated: 28 November 2026</span>
+        </div>
+        <div class="legal-grid">
+          <article class="legal-block"><h3>1. About LittleLink</h3><p>LittleLink Studio is a digital design service offering personalised digital cards, mini-pages, invitations, event announcements and simple RSVP pages. Our current business contact channel is WhatsApp at <a href="https://wa.me/260963776454" target="_blank" rel="noopener noreferrer">+260 963 776 454</a>.</p><p>All services described on this website are digital. Physical printing, delivery of printed items and advanced guest-management systems are not included unless separately agreed in writing.</p></article>
+          <article class="legal-block"><h3>2. Orders and acceptance</h3><p>Submitting the website form opens WhatsApp with a prepared enquiry. It does not automatically submit an order or create a contract. Your request becomes an accepted order only after we confirm the scope, final price, delivery estimate and payment instructions with you in WhatsApp.</p><p>Please check that names, dates, times, venue details and message wording are accurate before approving the final design.</p></article>
+          <article class="legal-block"><h3>3. Packages and prices</h3><p>Website prices are shown in Zambian Kwacha (ZMW): Mini K15, Classic K25, Interactive K35 and Signature K40. Listed add-ons are priced separately. Any additional work, third-party cost or change that affects the price will be explained and agreed with you before we proceed.</p><p>The confirmed WhatsApp quote for your specific order will state the total payable amount. We will not knowingly add undisclosed charges to an accepted quote.</p></article>
+          <article class="legal-block"><h3>4. Payment</h3><p>Payment instructions are provided after we discuss and confirm your order through our official WhatsApp number. Do not send money to a different number or account unless we have confirmed it through that official channel.</p><p>Work normally begins after the agreed payment has been received and we have the information and files needed to create the design. Any payment schedule or deposit arrangement will be confirmed before work starts.</p></article>
+          <article class="legal-block"><h3>5. Creation, timing and revisions</h3><p>Estimated turnaround times shown on the website are starting estimates only. The confirmed delivery date depends on the complexity of the design, our availability, receipt of your complete content and the agreed payment.</p><p>Mini, Classic and Interactive include one revision; Signature includes two revisions. An additional revision is currently listed at K5. A revision means a reasonable adjustment to the agreed design, not a completely new concept or a change to the original brief. We will discuss any extra charge before doing additional work. Corrections to an error made by LittleLink will be fixed without an extra revision charge.</p></article>
+          <article class="legal-block"><h3>6. Your content and permissions</h3><p>You remain responsible for the text, names, photographs, music, logos and other materials you provide. You confirm that you own them or have permission to use them for the requested design and to share them with us for that purpose.</p><p>Please do not send private, sensitive or confidential information unless it is genuinely necessary. Do not provide another person's personal information, image or message without a lawful basis or their permission. For a child’s information or image, a parent or legal guardian must provide the required permission.</p><p>We may decline content that is unlawful, deceptive, abusive, infringing, non-consensual or otherwise inappropriate for the service.</p></article>
+          <article class="legal-block"><h3>7. Preview, approval and delivery</h3><p>Where a preview is included, you are responsible for reviewing spelling, names, dates, event times, location details, links and other supplied information before approving it. After approval, changes may count as an additional revision.</p><p>Delivery is normally by a digital link shared through WhatsApp. You are responsible for checking the link and sharing it with the intended recipients.</p></article>
+          <article class="legal-block"><h3>8. Hosting and link availability</h3><p>The current launch packages include 12 months of hosting for the delivered card or event page, as described on the website. The period starts from the date the final link is first delivered unless the order confirmation says otherwise.</p><p>Renewal options and any renewal fee will be discussed before the hosting period ends. We cannot promise permanent availability, uninterrupted access or compatibility with every device, browser, network or third-party service. Keep copies of your original photos and text.</p></article>
+          <article class="legal-block"><h3>9. RSVP and event information</h3><p>Our simple RSVP buttons open a WhatsApp chat with the event host using the number supplied by the customer. The basic package does not include an RSVP database, automatic attendance count, guest dashboard or guest-list management. The event host is responsible for the accuracy of event details, the RSVP number and managing guest replies.</p><p>LittleLink is not responsible for an event being postponed, cancelled, changed or poorly attended. Tell us promptly if event details change; updates may involve an additional fee if they are outside the included revisions.</p></article>
+          <article class="legal-block"><h3>10. Cancellation and refunds</h3><p>If you cancel before design work begins, contact us through WhatsApp. Any prepayment for work not started will be refunded, less any non-refundable payment-provider charge actually incurred, where permitted by law.</p><p>If work has started, we may deduct the reasonable value of work already completed and any non-recoverable costs, and refund any remaining amount for work not performed. If LittleLink cannot provide an agreed service, we will discuss an appropriate refund for the undelivered part. These terms do not limit consumer rights or remedies that cannot lawfully be excluded.</p></article>
+          <article class="legal-block"><h3>11. Ownership and permitted use</h3><p>You keep ownership of the content you supplied. Once the agreed price has been paid, you may use and share the completed digital deliverable for the purpose agreed in your order during the included hosting period.</p><p>Unless separately agreed, LittleLink retains its reusable templates, underlying code, design systems and working methods. We will not use identifiable customer content, names or photographs in public marketing or a portfolio without your separate permission.</p></article>
+          <article class="legal-block"><h3>12. Availability, liability and law</h3><p>We take reasonable care when creating and delivering each project, but internet access, hosting providers, WhatsApp, embedded media and other third-party services are outside our direct control. We are not responsible for outages or failures caused by those providers, or for incorrect information supplied or approved by the customer.</p><p>Nothing in these terms excludes liability or consumer rights where exclusion is not permitted by law. These terms are governed by the laws of Zambia, subject to any mandatory consumer protections. Please raise a concern with us first through WhatsApp so we can try to resolve it.</p></article>
+        </div>
+        <div class="legal-note"><strong>Supplier information to complete before public launch:</strong> the Electronic Communications and Transactions Act, 2021 may require additional supplier disclosures for online sales, including the supplier’s full legal name and status, physical business address and an email address. These details have not been provided yet and must be added by the business owner before the site is used to accept orders. Current WhatsApp contact: +260 963 776 454.</div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="legal-dialog" id="privacy" aria-labelledby="privacyTitle" aria-modal="true">
+    <div class="legal-dialog-header"><span>LittleLink Studio · Legal information</span><button class="legal-close" type="button" data-legal-close aria-label="Close Privacy Policy">Close ×</button></div>
+    <div class="container legal-wrap">
+      <div class="legal-card">
+        <div class="legal-heading">
+          <div><div class="eyebrow">Your information matters</div><h2 id="privacyTitle">Privacy Policy</h2><p>This notice describes what information the LittleLink website and order process handle, why it is used and the choices available to you.</p></div>
+          <span class="legal-updated">Last updated: 28 November 2026</span>
+        </div>
+        <div class="legal-grid">
+          <article class="legal-block"><h3>1. Who is responsible?</h3><p>LittleLink Studio is the brand responsible for handling information submitted for enquiries and orders. Our current privacy and order contact is WhatsApp at <a href="https://wa.me/260963776454" target="_blank" rel="noopener noreferrer">+260 963 776 454</a>. The supplier’s full legal identity and business address must be added to the website before public launch.</p></article>
+          <article class="legal-block"><h3>2. Information you may provide</h3><p>Depending on your request, this may include your name and phone number; the package and occasion you select; a recipient’s or event host’s name; delivery deadline; event date, time and venue; an RSVP phone number; your design instructions and message; and any photographs, audio or other files you later send to us.</p><p>Please provide only information needed for the project. Avoid sending passwords, payment PINs, identity-document numbers or sensitive personal details.</p></article>
+          <article class="legal-block"><h3>3. How the website order form works</h3><p>The current order form runs in your browser. It does not post the form to a LittleLink website database or order-management server. When you press the WhatsApp order button, the details you entered are placed in a click-to-chat link so WhatsApp can open a prefilled message. WhatsApp receives that link information when it is opened; your message is sent to LittleLink only if you then press Send in WhatsApp.</p><p>If you do not want your details included in that WhatsApp link, do not press the WhatsApp order button. You can instead contact us with a shorter enquiry and share only the information needed to discuss the order.</p></article>
+          <article class="legal-block"><h3>4. Why we use information</h3><p>We use information to respond to enquiries, clarify requirements, prepare quotes, create and deliver the requested card or event page, arrange payment, provide revisions and support, keep appropriate business records, and address complaints or disputes.</p><p>We do not sell customer personal information. We do not use order details for unrelated advertising. We will ask separately before using identifiable customer content for a public portfolio or promotional post.</p></article>
+          <article class="legal-block"><h3>5. Services that may receive information</h3><p>When you use the order form or send us content, information may be handled by WhatsApp and its service providers under their own privacy terms. The website also loads fonts from Google Fonts. The provider that hosts the live website or delivered card links may process ordinary technical information such as IP address, browser details and access logs.</p><p>We may use a trusted service provider to host or support a digital deliverable. We will share only information reasonably needed for the service. Some third-party providers may process information outside Zambia; their own terms and privacy notices also apply.</p><p>Review the <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">WhatsApp Privacy Policy</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> for information about those services.</p></article>
+          <article class="legal-block"><h3>6. RSVP pages and other people’s details</h3><p>For the basic RSVP service, a guest’s button opens WhatsApp to the event host’s number supplied by the customer. Guest replies go directly to that host; the basic LittleLink RSVP page does not collect or store a guest list or count responses in a LittleLink database.</p><p>If you ask us to include another person’s name, photo, phone number or other personal information, you must have permission or another lawful basis to share it. Event hosts are responsible for how they use and protect guest replies they receive directly.</p></article>
+          <article class="legal-block"><h3>7. Storage, security and retention</h3><p>We take reasonable practical steps to protect information handled for an order and limit access to people who need it to provide the service. Messages and files sent through WhatsApp are also subject to WhatsApp’s systems and security practices. No internet transmission or storage method can be guaranteed completely secure.</p><p>We keep order communications, required transaction records and project materials only for as long as reasonably needed to provide the service, support the delivered work, resolve disputes and meet applicable legal obligations. The applicable law may require certain business records to be retained for a prescribed period. When information is no longer required, we will take reasonable steps to delete or securely dispose of copies under our control.</p></article>
+          <article class="legal-block"><h3>8. Your privacy rights</h3><p>Subject to the applicable law, including Zambia’s Data Protection Act, 2021, you may ask whether we hold personal data about you, request access to it, ask us to correct inaccurate or incomplete information, request erasure where the legal conditions are met, object to certain processing (including direct marketing), and request data portability where applicable.</p><p>To make a request, message us at +260 963 776 454 and identify the information and request. We may need to verify your identity before acting. Some information may need to be retained where the law requires it or where it is needed to establish or defend a legal claim. You may also complain to the Zambia Data Protection Commissioner.</p></article>
+          <article class="legal-block"><h3>9. Children’s information</h3><p>Our services are ordered by adults. A parent or legal guardian must handle an order involving a child’s personal information or photographs and provide any consent or authority required by law. Please do not send a child’s information directly to us without the appropriate parent or guardian involvement.</p></article>
+          <article class="legal-block"><h3>10. Cookies, analytics and changes</h3><p>The current website code does not intentionally use advertising pixels or analytics tools, and the order form does not set its own tracking cookies. Your browser and third-party services may still use technical storage or collect connection information when you access the hosted website, Google Fonts or WhatsApp.</p><p>We may update this policy when the website or our processes change. The latest version and its update date will be published on this page. If a change materially affects how information is used, we will take reasonable steps to make that change clear.</p></article>
+          <article class="legal-block"><h3>11. Contact and legal references</h3><p>For privacy questions, access or correction requests, or complaints about how information is handled, contact LittleLink Studio at <a href="https://wa.me/260963776454" target="_blank" rel="noopener noreferrer">+260 963 776 454</a>.</p><p>Relevant Zambian legislation includes the <a href="https://www.parliament.gov.zm/node/8853" target="_blank" rel="noopener noreferrer">Data Protection Act, 2021</a> and the <a href="https://www.parliament.gov.zm/node/8842" target="_blank" rel="noopener noreferrer">Electronic Communications and Transactions Act, 2021</a>. This notice is general information and does not replace legal advice.</p></article>
+        </div>
+        <div class="legal-note"><strong>Important:</strong> This is a practical starting policy based on the website’s current WhatsApp ordering design. Review it against the way the business actually stores customer messages, files, payment records and delivered pages before launch. Do not promise deletion, security or retention practices that you do not follow in practice.</div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">l</span><span>littlelink<small style="color:#c5b5c0">digital card studio</small></span></a><p>LittleLink makes affordable personalised digital cards, invitations, event announcements and RSVP pages that turn important moments into experiences worth sharing.</p></div>
+        <div class="footer-links"><div><h4>Explore</h4><a href="#occasions">Occasions</a><a href="#examples">Card examples</a><a href="#pricing">Packages & pricing</a><a href="#how">How it works</a></div><div><h4>Get started</h4><a href="#order">Create a card</a><a href="#faq">FAQs</a><a href="https://wa.me/260963776454?text=Hi%20LittleLink%20Studio%2C%20I%27d%20like%20to%20ask%20about%20a%20card." target="_blank" rel="noopener noreferrer">WhatsApp DM ↗</a></div><div><h4>Legal</h4><a href="#terms" data-legal-open="terms" aria-haspopup="dialog" aria-controls="terms">Terms of Service</a><a href="#terms" data-legal-open="terms" aria-haspopup="dialog" aria-controls="terms">Terms &amp; Conditions</a><a href="#privacy" data-legal-open="privacy" aria-haspopup="dialog" aria-controls="privacy">Privacy Policy</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> LittleLink Studio. Made with care.</span><span>A little link. A lot of feeling. ♡</span></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/260963776454?text=Hi%20LittleLink%20Studio%2C%20I%27d%20like%20to%20order%20a%20digital%20card." target="_blank" rel="noopener noreferrer" aria-label="Message LittleLink Studio on WhatsApp"><span class="whatsapp-icon">W</span><span>Chat on WhatsApp</span></a>
+
+  <script>
+    // Legal documents stay hidden until a visitor deliberately opens one.
+    document.querySelectorAll('[data-legal-open]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const dialog = document.getElementById(link.dataset.legalOpen);
+        if (dialog && typeof dialog.showModal === 'function' && !dialog.open) {
+          dialog.showModal();
+          const closeButton = dialog.querySelector('[data-legal-close]');
+          if (closeButton) closeButton.focus();
+        }
+      });
+    });
+
+    document.querySelectorAll('.legal-dialog').forEach(dialog => {
+      dialog.querySelectorAll('[data-legal-close]').forEach(button => {
+        button.addEventListener('click', () => dialog.close());
+      });
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.choose-plan').forEach(button => {
+      button.addEventListener('click', () => {
+        document.getElementById('package').value = button.dataset.plan;
+      });
+    });
+
+    document.querySelectorAll('.sample-order').forEach(button => {
+      button.addEventListener('click', () => {
+        const occasionField = document.getElementById('occasion');
+        const ideaField = document.getElementById('idea');
+        occasionField.value = button.dataset.occasion || 'Other';
+        ideaField.value = button.dataset.idea || '';
+      });
+    });
+
+    const demoEnvelope = document.getElementById('demoEnvelope');
+    const demoInstruction = document.getElementById('demoInstruction');
+    const demoOpen = document.getElementById('demoOpen');
+    let demoIsOpen = false;
+    demoOpen.addEventListener('click', () => {
+      demoIsOpen = !demoIsOpen;
+      demoEnvelope.classList.toggle('open', demoIsOpen);
+      demoInstruction.textContent = demoIsOpen ? 'TAP AGAIN TO CLOSE THE SAMPLE ♡' : 'TAP ANYWHERE TO OPEN THE SAMPLE ♡';
+      demoOpen.setAttribute('aria-label', demoIsOpen ? 'Close the sample digital card' : 'Open the sample digital card');
+    });
+
+    const form = document.getElementById('orderForm');
+    const formStatus = document.getElementById('formStatus');
+    const WHATSAPP_NUMBER = '260963776454';
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const value = name => String(data.get(name) || '').trim();
+      const orderMessage = [
+        'HELLO LITTLELINK STUDIO! 💌',
+        'I would like to order a personalised digital design (card, invitation, event announcement or RSVP page).',
+        '',
+        'CUSTOMER DETAILS',
+        `Name: ${value('customerName')}`,
+        `My WhatsApp number: ${value('whatsapp')}`,
+        '',
+        'CARD DETAILS',
+        `Package: ${value('package')}`,
+        `Occasion: ${value('occasion')}`,
+        `Recipient / event host: ${value('recipient') || 'Not specified'}`,
+        `Needed by: ${value('deadline') || 'Flexible / to be discussed'}`,
+        `Event date: ${value('eventDate') || 'Not applicable / to be discussed'}`,
+        `Event time: ${value('eventTime') || 'Not specified'}`,
+        `Venue / location: ${value('venue') || 'Not specified'}`,
+        `RSVP WhatsApp: ${value('rsvpNumber') || 'Not provided'}`,
+        '',
+        'MY IDEA',
+        value('idea'),
+        '',
+        'Please confirm availability, the final price and payment instructions. Thank you!'
+      ].join('\n');
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderMessage)}`;
+      formStatus.textContent = 'Opening WhatsApp with your order details. Review the message and tap Send to submit your request.';
+      formStatus.style.color = '#188c59';
+      const whatsappWindow = window.open(whatsappUrl, '_blank');
+      if (whatsappWindow) {
+        whatsappWindow.opener = null;
+      } else {
+        window.location.href = whatsappUrl;
+      }
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
